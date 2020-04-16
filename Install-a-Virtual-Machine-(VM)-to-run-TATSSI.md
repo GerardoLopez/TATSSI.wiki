@@ -21,4 +21,6 @@ Once you got the `TATSSI.ova` file, [follow](https://www.virtualbox.org/manual/U
 ## Run TATSSI
 * Run VirtualBox, the TATSSI VM should appear powered off on the left panel. Click on the `Start` button.
 * Login with the user `tatssi` and password `tatssi2020` and start enjoying TATSSI.
-  * e.g. Start a terminal, `cd TATSSI/TATSSI/UI` and then `python downloaders.py` to start the downloaders GUI.
+  * Ensure that the latest version of the code is installed, open a terminal and type:
+    * `cd TATSSI ; git pull`
+  * Start a new terminal, `cd TATSSI/TATSSI/UI` and then `python tatssi.py` to start the TATSSI GUI.
