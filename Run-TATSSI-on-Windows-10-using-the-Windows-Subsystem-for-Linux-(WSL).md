@@ -10,6 +10,7 @@ If you want to use the TATSSI under Windows 10 using WSL, please follow the step
   * Restart your computer when prompted
 ## Install Ubuntu 18.04 from the Microsoft Store
   * Open the Microsoft Store on your Windows computer and search for ```Ubuntu 18.04 LTS``` the click on ```Get``` and follow the instructions on screen. Alternatively, the following link will open the Microsoft Store page for the [Ubuntu 18.04 LTS](https://www.microsoft.com/en-gb/p/ubuntu-1804-lts/) distribution.
+  * If you want to use the TATSSU UI then you will need to install a X Window System Server for Microsoft Windows. Install [XMing](https://sourceforge.net/projects/xming/) and execute it before running TATSSI.
 
 ## Install TATSSI
   * Run Ubuntu 18.04 on Windows. Click on the ```Start``` button and scroll down until you find the ```Ubuntu 18.04 LTS``` icon, click on it. This will open a terminal.
