@@ -36,7 +36,7 @@ for fname in fnames:
 
 All files available at the LP DAAC are available on a file per time step, either daily, 8-day, 16-day or monthly data. This is not the most efficient way to have the data when analyse time series where per-pixel operations for every time-step are required. Additionally, in order to process time series TATSSI requires specific metadata to set the observation/acquisition time for every time set in the time series.
 
-Several of the MODIS and VIIRS products distributed on the LP DAAC are in (HDF4)[https://gdal.org/drivers/raster/hdf4.html] or (HDF5)[https://gdal.org/drivers/raster/hdf5.html] formats, given the hierarchical nature of these formats, this means that a single file can contain multiple subdatasets, we will referred to them as Scientific Datasets (SDS).
+Several of the MODIS and VIIRS products distributed on the LP DAAC are in [HDF4](https://gdal.org/drivers/raster/hdf4.html) or [HDF5](https://gdal.org/drivers/raster/hdf5.html) formats, given the hierarchical nature of these formats, this means that a single file can contain multiple subdatasets, we will referred to them as Scientific Datasets (SDS).
 
 TATSSI will create a time series for a product where the default behaviour is:
 
@@ -51,4 +51,26 @@ TATSSI will create a time series for a product where the default behaviour is:
   - Will create [GDAL VRTs](https://www.gdal.org/gdal_vrttut.html) layer stacks
 
 ## 3.2 Select spatial subset
-TATSSI can either generate the time series for the full geographic extent or a spatial subset of the product selected. 
+TATSSI can either generate the time series for the full geographic extent or a spatial subset of the product selected. To generate a spatial subset:
+- Click on the ```Select spatial subset``` button to show the ```TATSSI time series generator - Spatial Subset``` window as shown in Figure 3.2.image1
+- Click on the ```Zoom to rectangle``` button, the cursor is going to change to a cross, to select the subset, click and drag to draw a rectangle, the map will now show that spatial subset as shown in figure 3.2.image2. Click on the ```Get extent for subsetting``` to indicate that will be the subset to use and then close the window.
+
+## 3.1.3 Format | Driver | Extension
+TATSSI selects the ```Format``` and [GDAL Raster Drivers](https://gdal.org/drivers/raster/index.html) using the ```extension``` of the first file in the data directory selected by the user. It could be the case that the files do not have a consistent file name extension and corresponding format, if that is the case, select the adequate ```Format | Driver | Extension```.
+
+### 3.2.6 Graphic controller buttons
+```Save the figure``` Saves the current plot into a local image, e.g. PNG or JPEG file.
+
+### 3.3.7 Standard anomalies
+
+A_t = (X_t - mu_t) / std_t
+
+https://github.com/GerardoLopez/TATSSI/blob/e2abafc14d2c1c644a60aa956229175711da371d/TATSSI/UI/time_series_analysis.py#L589
+
+### 4.1.10 Save QA Analytics
+Saves the current selection for the selected ```QA definition``` and corresponding ```QA parameter name``` into a JSON file. This file can be then used to apply the same QA settings to a different time series.
+
+### 4.1.13
+Shows the histograms for the ```% of data available``` and the ``Max-gap length```
+
+
