@@ -32,20 +32,23 @@ for fname in fnames:
     Translate(vi_qa_sds, output_fname, 'GTiff')
 ```
 
-# Time Series
+# 3.1 Time Series
 
-All files available at the LP DAAC are available on a file per time step, either daily, 8-day, 16-day or monthly data. This is not the most efficient way to have the data when analyse time series where per-pixel operations for every time-step are required. In order to process time series TATSSI requires specific metadata to set the observation/acquisition time for every time set in the time series. Since all files 
+All files available at the LP DAAC are available on a file per time step, either daily, 8-day, 16-day or monthly data. This is not the most efficient way to have the data when analyse time series where per-pixel operations for every time-step are required. Additionally, in order to process time series TATSSI requires specific metadata to set the observation/acquisition time for every time set in the time series.
 
-TATSSI can create a time series for this dataset. The default behavior is:
+Several of the MODIS and VIIRS products distributed on the LP DAAC are in (HDF4)[https://gdal.org/drivers/raster/hdf4.html] or (HDF5)[https://gdal.org/drivers/raster/hdf5.html] formats, given the hierarchical nature of these formats, this means that a single file can contain multiple subdatasets, we will referred to them as Scientific Datasets (SDS).
 
-1. For every file in the data directory that matches the product:
-  - Will import each band or subdataset to the internal TATSSI format - Cloud Optimized GeoTiff [(COG)](https://www.cogeo.org/)
+TATSSI will create a time series for a product where the default behaviour is:
+
+1. For every file in the data directory that matches the product selected by the user:
+  - Will import each band or SDS to the internal TATSSI format - Cloud Optimized GeoTiff [(COG)](https://www.cogeo.org/)
 
 
 2. For each QA layer associated to the product:
-  - Wil import it to the internal TATSSI format and perform the QA decoding
+  - Will import it to the internal TATSSI format and perform the QA decoding
   
-3. For each band or subdataset and associated QA layers
+3. For each band or SDS and associated QA layers
   - Will create [GDAL VRTs](https://www.gdal.org/gdal_vrttut.html) layer stacks
 
-to loop evert each file and each band or subdatasets and create the corresponding time series. The required parameters are the location of the data and the product.
+## 3.2 Select spatial subset
+TATSSI can either generate the time series for the full geographic extent or a spatial subset of the product selected. 
